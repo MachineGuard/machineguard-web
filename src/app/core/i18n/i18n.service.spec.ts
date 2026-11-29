@@ -37,4 +37,14 @@ describe('I18nService', () => {
     expect(i18n.t('Facility Lead')).toBe('Facility Lead');
     expect(i18n.elapsed(null)).toBe('Aún sin mediciones');
   });
+
+  it('shows the dashboard update age in the largest whole unit', () => {
+    const i18n = TestBed.inject(I18nService);
+    expect(i18n.updatedAgo(14)).toBe('Actualizado hace 14 s');
+    expect(i18n.updatedAgo(125)).toBe('Actualizado hace 2 min');
+    expect(i18n.updatedAgo(7200)).toBe('Actualizado hace 2 h');
+    expect(i18n.updatedAgo(905899)).toBe('Actualizado hace 10 d');
+    i18n.use('en');
+    expect(i18n.updatedAgo(905899)).toBe('Updated 10 d ago');
+  });
 });

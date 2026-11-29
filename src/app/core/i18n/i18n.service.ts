@@ -72,6 +72,13 @@ export class I18nService {
     if (seconds < 86400) return this.t('elapsed.hours', { n: Math.floor(seconds / 3600) });
     return this.t('elapsed.days', { n: Math.floor(seconds / 86400) });
   }
+
+  updatedAgo(seconds: number): string {
+    if (seconds < 60) return this.t('dashboard.updated', { n: seconds });
+    if (seconds < 3600) return this.t('dashboard.updatedMinutes', { n: Math.floor(seconds / 60) });
+    if (seconds < 86400) return this.t('dashboard.updatedHours', { n: Math.floor(seconds / 3600) });
+    return this.t('dashboard.updatedDays', { n: Math.floor(seconds / 86400) });
+  }
 }
 
 function readStoredLanguage(): Language {
