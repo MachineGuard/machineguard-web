@@ -7,7 +7,7 @@
       <div class="title-line">
         <h1>{{ "dashboard.title" | t }}</h1>
         @if (vm.updatedSeconds !== null) {
-          <span class="updated">{{ "dashboard.updated" | t: { n: vm.updatedSeconds } }}</span>
+          <span class="updated">{{ i18n.updatedAgo(vm.updatedSeconds) }}</span>
         }
       </div>
     </div>
