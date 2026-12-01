@@ -70,8 +70,8 @@
                 @if (item.reading; as reading) {
                   <p>{{ ('monitoring.source.' + (reading.source ?? 'LEGACY_UNKNOWN')) | t }}</p>
                   @if (refreshFailed() || reading.freshness !== 'FRESH') { <p role="status">{{ 'monitoring.notCurrent' | t }}</p> }
-                  <p>{{ 'monitoring.captured' | t }}: {{ reading.recordedAt }}</p>
-                  <p>{{ 'monitoring.received' | t }}: {{ reading.receivedAt }}</p>
+                  <p>{{ 'monitoring.captured' | t }}: {{ reading.recordedAt ? i18n.dateTime(reading.recordedAt) : '—' }}</p>
+                  <p>{{ 'monitoring.received' | t }}: {{ reading.receivedAt ? i18n.dateTime(reading.receivedAt) : '—' }}</p>
                 }
                 <footer>
                   @if (item.range) {

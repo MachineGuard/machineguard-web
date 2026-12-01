@@ -25,4 +25,20 @@ describe('Zone physical evidence display',()=>{
     const fixture=TestBed.createComponent(ZoneDetailComponent);
     expect(fixture.componentInstance.ranges()[0].reading?.id).toBe('current');fixture.destroy();
   });
+
+  it('shows capture and reception times in local format, not raw ISO text',()=>{
+    const zone=zoneFixture();
+    zone.latestPhysicalMeasurements=[{...zone.latestMeasurements[0],id:'physical',source:'SENSOR',freshness:'FRESH',
+      recordedAt:'2026-11-30T02:54:46.101836Z',receivedAt:'2026-11-30T02:54:46.195797Z'}];
+    TestBed.configureTestingModule({imports:[ZoneDetailComponent],providers:[provideRouter([]),
+      {provide:ActivatedRoute,useValue:{snapshot:{paramMap:convertToParamMap({zoneId:zone.id})}}},
+      {provide:SessionService,useValue:{session:signal({user:{role:'ADMIN'}})}},
+      {provide:MonitoringApiClient,useValue:{getZone:()=>of(zone)}}]});
+    const fixture=TestBed.createComponent(ZoneDetailComponent);
+    fixture.detectChanges();
+    const text=(fixture.nativeElement as HTMLElement).textContent??'';
+    expect(text).not.toContain('2026-11-30T02:54:46');
+    expect(text).toContain(fixture.componentInstance['i18n'].dateTime('2026-11-30T02:54:46.101836Z'));
+    fixture.destroy();
+  });
 });
