@@ -34,7 +34,7 @@ export class ZoneDetailComponent {
   private readonly zoneId = inject(ActivatedRoute).snapshot.paramMap.get('zoneId') ?? '';
   private readonly session = inject(SessionService).session;
   private readonly forms = inject(FormBuilder).nonNullable;
-  private readonly i18n = inject(I18nService);
+  protected readonly i18n = inject(I18nService);
 
   private readonly destroyRef=inject(DestroyRef);
   readonly refreshFailed=signal(false);
